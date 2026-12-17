@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ContractLens.Api/ContractLens.Api.csproj" />
+    <Project Path="src/ContractLens.Core/ContractLens.Core.csproj" />
+    <Project Path="src/ContractLens.Eval/ContractLens.Eval.csproj" />
+  </Folder>
+</Solution>
