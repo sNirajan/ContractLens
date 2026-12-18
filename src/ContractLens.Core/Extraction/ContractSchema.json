@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ContractExtraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "parties",
+    "effectiveDate",
+    "expirationDate",
+    "renewalTerm",
+    "noticePeriodToTerminateRenewal",
+    "governingLaw",
+    "terminationForConvenience",
+    "capOnLiability"
+  ],
+  "properties": {
+    "parties":                        { "$ref": "#/$defs/partiesField" },
+    "effectiveDate":                  { "$ref": "#/$defs/dateField" },
+    "expirationDate":                 { "$ref": "#/$defs/dateField" },
+    "renewalTerm":                    { "$ref": "#/$defs/textField" },
+    "noticePeriodToTerminateRenewal": { "$ref": "#/$defs/textField" },
+    "governingLaw":                   { "$ref": "#/$defs/textField" },
+    "terminationForConvenience":      { "$ref": "#/$defs/clauseField" },
+    "capOnLiability":                 { "$ref": "#/$defs/clauseField" }
+  },
+  "$defs": {
+    "status": {
+      "type": "string",
+      "enum": ["found", "not_found", "redacted"]
+    },
+    "textField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "value", "quote"],
+      "properties": {
+        "status": { "$ref": "#/$defs/status" },
+        "value":  { "type": ["string", "null"] },
+        "quote":  { "type": ["string", "null"] }
+      }
+    },
+    "dateField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "value", "quote"],
+      "properties": {
+        "status": { "$ref": "#/$defs/status" },
+        "value":  { "type": ["string", "null"], "description": "Date as YYYY-MM-DD. Null if not stated as a calendar date." },
+        "quote":  { "type": ["string", "null"] }
+      }
+    },
+    "partiesField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "value", "quote"],
+      "properties": {
+        "status": { "$ref": "#/$defs/status" },
+        "value":  { "type": ["array", "null"], "items": { "type": "string" } },
+        "quote":  { "type": ["string", "null"] }
+      }
+    },
+    "clauseField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "quote"],
+      "properties": {
+        "status": { "$ref": "#/$defs/status" },
+        "quote":  { "type": ["string", "null"] }
+      }
+    }
+  }
+}
