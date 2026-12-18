@@ -50,6 +50,10 @@ Tick these off as you make each one. These are the questions interviewers are mo
 
 ## Entries
 
+## 001: 
+Chose Azure SQL to match target employers and keep the demo free long term. Would switch to PostgreSQL if I added vector search.
+
+
 ## 001: Example entry (delete once you have written your own)
 
 Date: 2026-12-18
