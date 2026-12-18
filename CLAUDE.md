@@ -13,7 +13,7 @@ I (Nira) own the design. You are a directed tool: you help me build it faster, b
 - Backend: C# on .NET 10, ASP.NET Core minimal APIs, EF Core, a `BackgroundService` worker
 - Frontend: Next.js (App Router), TypeScript, Tailwind
 - AI: Claude API, called from C# through a typed `HttpClient`
-- Data: Azure SQL or PostgreSQL via EF Core, Azure Blob Storage for PDFs
+- Data: Azure SQ (I chose this for now)  PostgreSQL(might choose later if I need vector search) via EF Core, Azure Blob Storage for PDFs
 - Cloud: Azure Container Apps, Key Vault, Application Insights
 - CI/CD: GitHub Actions
 - Tests: xUnit, NSubstitute or Moq, `WebApplicationFactory` for integration tests
@@ -22,7 +22,7 @@ I (Nira) own the design. You are a directed tool: you help me build it faster, b
 
 ```
 src/
-  ContractLens.Core/        Domain models, extraction, validation (no web or database code)
+  ContractLens.Core/        Domain models, extraction, validatio  n (no web or database code)
     Extraction/
       Prompts/              PROTECTED
       ContractSchema.json   PROTECTED
