@@ -4,4 +4,7 @@
     <Project Path="src/ContractLens.Core/ContractLens.Core.csproj" />
     <Project Path="src/ContractLens.Eval/ContractLens.Eval.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ContractLens.Tests/ContractLens.Tests.csproj" />
+  </Folder>
 </Solution>
